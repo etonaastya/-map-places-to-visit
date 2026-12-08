@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Места для посещения</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="https://unpkg.com/@maplibre/maplibre-gl-geocoder@1.5.0/dist/maplibre-gl-geocoder.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="map"></div>
+
+    <nav class="top-nav">
+        <div class="nav-left">
+            <div class="logo">МЕСТА</div>
+        </div>
+        <div class="nav-center">
+            <a href="#" class="nav-link active" data-view="all">ВСЕ МЕСТА</a>
+            <a href="#" class="nav-link" data-view="added">ДОБАВЛЕННЫЕ</a>
+            <a href="#" class="nav-link" data-view="planned">ЗАПЛАНИРОВАННЫЕ</a>
+            <a href="#" class="nav-link" data-view="visited">ПОСЕЩЁННЫЕ</a>
+        </div>
+        <div class="nav-right">
+            <button id="themeToggle" class="nav-btn">ТЕМА</button>
+        </div>
+    </nav>
+
+    <aside class="left-panel">
+        <div class="panel-content">
+            <div id="defaultView" class="view-section">
+                <h1 class="panel-title">МОСКВА</h1>
+                <p class="panel-subtitle">Наш список мест</p>
+                <p class="panel-description">
+                    Нажмите "Добавить место", затем найдите адрес через поиск или кликните по карте.
+                    Заполните форму и добавьте фото — место сохранится.
+                </p>
+                <div class="panel-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalPlaces">0</span>
+                        <span class="stat-label">всего мест</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalVisited">0</span>
+                        <span class="stat-label">посещено</span>
+                    </div>
+                </div>
+                <button class="btn-primary" id="addModeBtn">ДОБАВИТЬ МЕСТО</button>
+            </div>
+
+            <div id="formView" class="view-section hidden">
+                <h2 class="form-title">НОВОЕ МЕСТО</h2>
+                <div class="form-group">
+                    <label class="form-label">Название</label>
+                    <input type="text" id="placeName" class="form-input" placeholder="Например, Париж" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Категория</label>
+                    <select id="placeCategory" class="form-input">
+                        <option value="planned">Запланировано</option>
+                        <option value="added">Просто добавлено</option>
+                        <option value="visited">Посещено</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Заметки</label>
+                    <textarea id="placeNotes" class="form-input" rows="3" placeholder="Что посмотреть, где остановиться..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Фотография</label>
+                    <input type="file" id="placeImage" class="form-input" accept="image/*" />
+                    <div id="imagePreview" class="image-preview hidden"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Адрес или координаты</label>
+                    <input type="text" id="placeAddress" class="form-input" placeholder="Введите адрес или координаты" />
+                    <button class="btn-small" id="searchAddressBtn">Найти</button>
+                    <div class="coords-display" id="coordsDisplay">Кликните по карте или найдите адрес</div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="savePlaceBtn">СОХРАНИТЬ</button>
+                    <button class="btn-secondary" id="cancelBtn">ОТМЕНА</button>
+                </div>
+            </div>
+
+            <div id="placeDetailView" class="view-section hidden">
+                <button class="btn-back" id="backBtn">НАЗАД</button>
+                <h2 class="form-title" id="detailName">Название</h2>
+                <div class="detail-category" id="detailCategory">Категория</div>
+                <div class="detail-coords" id="detailCoords">Координаты</div>
+                <div class="detail-notes" id="detailNotes">Заметки</div>
+                <div id="detailImage" class="detail-image hidden"></div>
+                <div class="detail-actions">
+                    <button class="btn-primary" id="editBtn">РЕДАКТИРОВАТЬ</button>
+                    <button class="btn-danger" id="deleteBtn">УДАЛИТЬ</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <aside class="right-panel">
+        <div class="panel-header">
+            <h3 class="list-title">СПИСОК МЕСТ</h3>
+            <span class="list-count" id="listCount">0</span>
+        </div>
+        <div class="places-list" id="placesList">
+            <div class="empty-list">
+                <p>Список пуст</p>
+                <p>Добавьте первое место</p>
+            </div>
+        </div>
+    </aside>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-geocoder@1.5.0/dist/maplibre-gl-geocoder.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
